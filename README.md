@@ -1,21 +1,17 @@
 # Resume Analyzer using LangChain & Gemini
 
-A backend-only resume analysis system built using **LangChain** and **Google Gemini**.  
-The application ingests PDF resumes and generates structured, role-specific feedback including skills, strengths, weaknesses, and improvement suggestions.
-
-This project focuses on **clean LLM backend architecture**, **schema-validated outputs**, and **production-style Python practices**.
+A backend-only resume analysis system built using LangChain and Google Gemini.  
+It analyzes PDF resumes and produces structured, role-specific feedback.
 
 ---
 
 ## Features
 
 - PDF resume ingestion
-- Text cleaning and intelligent chunking
+- Text cleaning and chunking
 - Resume analysis using Google Gemini
-- Structured output validated using Pydantic
-- Role-aware analysis (e.g., Software Engineer)
-- Modular LangChain pipeline
-- Secure API key handling via environment variables
+- Structured output using Pydantic
+- Secure API key handling
 
 ---
 
@@ -23,31 +19,82 @@ This project focuses on **clean LLM backend architecture**, **schema-validated o
 
 - Python 3.12
 - LangChain
-- Google Gemini (`gemini-2.5-flash`)
+- Google Gemini
 - Pydantic
 - PyPDF
-- langchain-community
-- langchain-text-splitters
 
 ---
 
 ## Project Structure
 
+```yaml
 Resume_Analyzer/
 ├── src/
-│ ├── main.py # Orchestrates the pipeline
-│ ├── settings.py # Gemini model configuration
-│ ├── resume_loader.py # PDF resume loader
-│ ├── text_utils.py # Cleaning & chunking logic
-│ ├── resume_prompt.py # Prompt template
-│ ├── analysis_chain.py # LangChain pipeline
-│ └── output_schema.py # Structured output schema
+│   ├── main.py
+│   ├── settings.py
+│   ├── resume_loader.py
+│   ├── text_utils.py
+│   ├── resume_prompt.py
+│   ├── analysis_chain.py
+│   └── output_schema.py
 │
 ├── resumes/
-│ └── resume1.pdf # Sample resume
+│   └── resume1.pdf
 │
-├── .env # API key (ignored by git)
-├── .env.example # Example env file
+├── .env
+├── .env.example
 ├── requirements.txt
 └── README.md
+```
 
+---
+
+## Setup Instructions
+
+### Clone the repository
+```bash
+git clone https://github.com/your-username/resume-analyzer-langchain.git
+cd resume-analyzer-langchain
+```
+
+### Create virtual environment
+```bash
+python -m venv temp
+source temp/bin/activate
+```
+
+### Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### Add API key
+Create a `.env` file:
+```
+GOOGLE_API_KEY=your_api_key_here
+```
+
+---
+
+## Run the project
+
+```bash
+temp/bin/python src/main.py
+```
+
+---
+
+## Output
+
+The program prints a structured resume analysis including:
+- key skills
+- experience summary
+- strengths
+- weaknesses
+- improvement suggestions
+
+---
+
+## License
+
+MIT License
