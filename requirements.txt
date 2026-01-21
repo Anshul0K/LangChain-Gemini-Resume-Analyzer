@@ -1,0 +1,15 @@
+langchain
+
+langchain-google-genai
+
+google-generativeai
+
+python-dotenv
+
+pypdf
+
+python-docx
+
+pydantic
+
+tiktoken
